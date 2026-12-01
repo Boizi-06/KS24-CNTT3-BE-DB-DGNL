@@ -1,4 +1,4 @@
-package vn.rikkei.cinemabox.showtime;
+package main.java.vn.rikkei.cinemabox.showtime;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
