@@ -1,11 +1,11 @@
-package main.java.vn.rikkei.cinemabox.showtime;
+package vn.rikkei.cinemabox.showtime;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
+import vn.rikkei.cinemabox.common.ResourceNotFoundException;
 
 @Service
+@Transactional(readOnly = true)
 public class RoomService {
 
     private final RoomRepository roomRepository;
@@ -16,18 +16,11 @@ public class RoomService {
         this.showtimeRepository = showtimeRepository;
     }
 
-    @Transactional(readOnly = true)
     public RoomResponse getRoomById(Long id) {
         Room room = roomRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Không tìm thấy phòng chiếu với id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy phòng chiếu id=" + id));
 
         long showtimeCount = showtimeRepository.countByRoomId(id);
-
-        return new RoomResponse(
-                room.getId(),
-                room.getName(),
-                room.getTotalSeats(),
-                showtimeCount);
+        return RoomResponse.from(room, showtimeCount);
     }
 }

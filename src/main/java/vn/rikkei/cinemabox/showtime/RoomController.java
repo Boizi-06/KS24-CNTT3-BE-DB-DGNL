@@ -1,6 +1,5 @@
-package main.java.vn.rikkei.cinemabox.showtime;
+package vn.rikkei.cinemabox.showtime;
 
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -17,7 +16,7 @@ public class RoomController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<RoomResponse> getRoomById(@PathVariable Long id) {
-        return ResponseEntity.ok(roomService.getRoomById(id));
+    public RoomResponse getRoomById(@PathVariable Long id) {
+        return roomService.getRoomById(id);
     }
 }

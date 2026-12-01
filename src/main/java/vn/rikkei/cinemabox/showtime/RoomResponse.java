@@ -1,17 +1,12 @@
-package main.java.vn.rikkei.cinemabox.showtime;
+package vn.rikkei.cinemabox.showtime;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+public record RoomResponse(
+        Long id,
+        String name,
+        Integer totalSeats,
+        long showtimeCount) {
 
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
-public class RoomResponse {
-    private Long id;
-    private String name;
-    private Integer totalSeats;
-    private Long showtimeCount;
+    public static RoomResponse from(Room room, long showtimeCount) {
+        return new RoomResponse(room.getId(), room.getName(), room.getTotalSeats(), showtimeCount);
+    }
 }
